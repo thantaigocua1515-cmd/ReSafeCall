@@ -1,0 +1,8 @@
+{
+  "name": "Remix SafeCall AI",
+  "description": "Real-time fraud protection app that alerts you to scam calls and messages using a community-driven blacklist database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
