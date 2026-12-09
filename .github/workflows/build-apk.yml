@@ -42,6 +42,39 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Inject placeholder google-services.json if missing (build only)
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "google-services.json not in repo - writing build-only placeholder."
+            echo "Firebase/Google Sign-In will NOT work in this APK until a real google-services.json is added."
+            cat > app/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "resafecall-placeholder",
+              "storage_bucket": "resafecall-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+                  "android_client_info": { "package_name": "com.aistudio.scamshield.lcteai" }
+                },
+                "oauth_client": [
+                  {
+                    "client_id": "000000000000-00000000000000000000000000000000.apps.googleusercontent.com",
+                    "client_type": 3
+                  }
+                ],
+                "api_key": [ { "current_key": "AIzaSyPlaceholderKeyForBuildOnly00000000x" } ],
+                "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          JSON
+          fi
+
       - name: Build debug APK
         run: |
           chmod +x gradlew
